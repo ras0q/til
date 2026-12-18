@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  labels:
+    run: mariadb
+  name: mariadb
+spec:
+  nodeSelector:
+    kubernetes.io/hostname: k3d-hands-on-agent-0
+  volumes:
+    - name: data
+      hostPath:
+        path: /data/mariadb
+        type: DirectoryOrCreate
+  containers:
+  - image: mariadb:11
+    name: mariadb
+    env:
+      - name: MARIADB_ROOT_PASSWORD
+        value: password
+    volumeMounts:
+      - mountPath: /var/lib/mysql
+        name: data
